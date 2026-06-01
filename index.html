@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi WebView Tabs</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+.container{
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+}
+
+/* Top Buttons */
+.tabs{
+    display:flex;
+    flex-wrap:nowrap;
+    gap:4px;
+    padding:4px;
+    background:#f5f5f5;
+    border-bottom:1px solid #ddd;
+}
+
+.tabs button{
+    flex:1 1 0;
+    min-width:0;
+    border:none;
+    border-radius:8px;
+    background:#2196F3;
+    color:white;
+    cursor:pointer;
+    height:44px;
+    font-size:clamp(9px,2.7vw,16px);
+    font-weight:600;
+    white-space:nowrap;
+    overflow:visible;
+    text-overflow:clip;
+    transition:.2s;
+}
+
+.tabs button.active{
+    background:#1565C0;
+}
+
+.tabs button:active{
+    transform:scale(.98);
+}
+
+/* WebView Area */
+.webviews{
+    flex:1;
+    position:relative;
+    overflow:hidden;
+}
+
+.webviews iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:none;
+    display:none;
+    background:#fff;
+}
+
+.webviews iframe.active{
+    display:block;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="tabs">
+
+        <button id="btn1"
+                onclick="showTab('tab1',this)">
+            Submit ID
+        </button>
+
+        <button id="btn2"
+                onclick="showTab('tab2',this)">
+            Token Paste
+        </button>
+
+        <button id="btn3"
+                onclick="showTab('tab3',this)">
+            2FA Code
+        </button>
+
+    </div>
+
+    <div class="webviews">
+
+        <iframe
+            id="tab1"
+            src="https://ariyanth1000-jpg.github.io/hotmail/"
+            allow="clipboard-read; clipboard-write"
+            sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals">
+        </iframe>
+
+        <iframe
+            id="tab2"
+            src="https://ariyanth1000-jpg.github.io/hotmail-inbox-read/"
+            allow="clipboard-read; clipboard-write"
+            sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals">
+        </iframe>
+
+        <iframe
+            id="tab3"
+            src="https://2fa.co.com/"
+            allow="clipboard-read; clipboard-write"
+            sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-modals">
+        </iframe>
+
+    </div>
+
+</div>
+
+<script>
+function showTab(tabId, btn){
+
+    document.querySelectorAll(".webviews iframe")
+        .forEach(frame=>{
+            frame.classList.remove("active");
+        });
+
+    document.querySelectorAll(".tabs button")
+        .forEach(button=>{
+            button.classList.remove("active");
+        });
+
+    document.getElementById(tabId)
+        .classList.add("active");
+
+    btn.classList.add("active");
+}
+
+/* Default Tab */
+showTab("tab1", document.getElementById("btn1"));
+</script>
+
+</body>
+</html>
